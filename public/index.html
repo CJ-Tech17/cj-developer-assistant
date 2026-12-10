@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101713">
+  <title>CJ Developer Assistant</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-icon">CJ</span>
+      <span>CJ Developer Assistant</span>
+    </a>
+    <span class="status"><span class="status-dot"></span> Local assistant</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">YOUR DEVELOPMENT COMPANION</p>
+      <h1>Build better.<br><span>Debug smarter.</span></h1>
+      <p class="subtitle">
+        Analyse code and understand JavaScript errors with your developer assistant.
+      </p>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">WORKSPACE</p>
+          <h2>What are we working on?</h2>
+        </div>
+      </div>
+
+      <form id="assistant-form">
+        <label for="action">Choose a tool</label>
+        <select id="action">
+          <option value="analyze_code">Code Analysis</option>
+          <option value="analyze_error">JavaScript Error Analysis</option>
+        </select>
+
+        <label for="input-text" id="input-label">Paste your code</label>
+        <textarea
+          id="input-text"
+          placeholder="Paste your JavaScript code here..."
+          required
+        ></textarea>
+
+        <button type="submit" id="analyze-button">
+          Analyse
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+    </section>
+
+    <section class="results" aria-live="polite">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ASSISTANT OUTPUT</p>
+          <h2>Analysis results</h2>
+        </div>
+      </div>
+
+      <div id="result-box" class="result-box">
+        <p class="empty-title">Your results will appear here.</p>
+        <p class="empty-description">
+          Choose a tool, enter your code or error message, and select Analyse.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>CJ Developer Assistant <span>·</span> Built by Joshua Onofe (CJ-Tech17)</p>
+    <p>Early development version · 0.1.0</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

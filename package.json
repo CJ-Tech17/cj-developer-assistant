@@ -1,0 +1,15 @@
+{
+  "name": "cj-developer-assistant",
+  "version": "0.1.0",
+  "description": "An AI-powered developer assistant with Sentry Agent Tracing.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node --env-file=.env --import ./src/instrument.js src/server.js"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "@sentry/node": "^11.25.0"
+  }
+}
