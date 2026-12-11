@@ -22,9 +22,10 @@ const publicFiles = {
 };
 
 const server = http.createServer(async (req, res) => {
-  if (req.method === "GET" && publicFiles[req.url]) {
+  const pathname = new URL(req.url, "http://localhost").pathname;
+  if (req.method === "GET" && publicFiles[pathname]) {
     try {
-      const { file, type } = publicFiles[req.url];
+      const { file, type } = publicFiles[pathname];
       const content = await readFile(file);
 
       res.writeHead(200, {
@@ -47,7 +48,7 @@ const server = http.createServer(async (req, res) => {
 
   res.setHeader("Content-Type", "application/json");
 
-  if (req.method === "GET" && req.url === "/api/health") {
+  if (req.method === "GET" && pathname === "/api/health") {
     res.writeHead(200);
     res.end(JSON.stringify({
       status: "ok",
@@ -58,7 +59,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (req.method === "POST" && req.url === "/api/assistant") {
+  if (req.method === "POST" && pathname === "/api/assistant") {
     try {
       let body = "";
 
